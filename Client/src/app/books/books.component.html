@@ -1,0 +1,55 @@
+<div class="books-container">
+    <h2>Available Books</h2>
+
+    <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+    </div>
+
+    <div *ngIf="isAdmin" class="add-book-section">
+        <button (click)="toggleAddBookForm()">
+            {{ isAddingBook ? 'Cancel' : 'Add Book' }}
+        </button>
+
+        <form *ngIf="isAddingBook" [formGroup]="addBookForm" (ngSubmit)="onSubmit()" class="add-book-form">
+            <div>
+                <label for="title">Title:</label>
+                <input id="title" type="text" formControlName="title">
+            </div>
+            <div>
+                <label for="author">Author:</label>
+                <input id="author" type="text" formControlName="author">
+            </div>
+            <div>
+                <label for="publishedDate">Published Date:</label>
+                <input id="publishedDate" type="date" formControlName="publishedDate">
+            </div>
+            <button type="submit" [disabled]="!addBookForm.valid">Submit</button>
+        </form>
+    </div>
+
+    <table *ngIf="books.length > 0; else noBooks" class="books-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Published Date</th>
+                <th *ngIf="isAdmin">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let book of books">
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.publishedDate | date }}</td>
+                <td *ngIf="isAdmin">
+                    <button (click)="onEdit(book)">Edit</button>
+                    <button (click)="onDelete(book.id)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <ng-template #noBooks>
+        <p *ngIf="!errorMessage">No books available yet or loading...</p>
+    </ng-template>
+</div>
